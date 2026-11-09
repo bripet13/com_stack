@@ -14,7 +14,7 @@
             "console": "internalConsole"
         },
         {
-            "name": "C++ (MinGW)",
+            "name": "C++",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/main.exe",
@@ -31,7 +31,8 @@
                     "ignoreFailures": true
                 }
             ],
-            "preLaunchTask": "build",
+            // "preLaunchTask": "build",
+            "preLaunchTask": "MSVC Build C++"
         }
 
     ]

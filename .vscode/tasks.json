@@ -19,7 +19,7 @@
             "type": "shell",
             "command": "g++",
             "args": [
-                "-std=c++17",
+                "-std=c++11",
                 "-g",
                 "-O0",
                 "-Wall",
@@ -37,6 +37,27 @@
                 "kind": "build",
                 "isDefault": true
             }
+        },
+        {
+            "label": "MSVC Build C++",
+            "type": "shell",
+            // "command": "call \"C:\\RTN\\Microsoft Visual Studio\\2022\\Professional\\VC\\Auxiliary\\Build\\vcvars64.bat\" && cl /std:c++17 /EHsc \"src\\main.cpp\" /Fe:\"build\\main.exe\"",
+            "command": "cl /std:c++17 /EHsc \"src\\main.cpp\" /Fe:\"build\\main.exe\"",
+
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/d", "/c"]
+                }
+            },
+
+            "group": {
+                "kind": "build",
+            },
+
+            "problemMatcher": ["$msCompile"]
         }
+
     ]
 }

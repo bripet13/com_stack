@@ -1,0 +1,19 @@
+{
+    "version": 4,
+    "configurations": [
+        {
+            "name": "Win32",
+            "compilerPath": "C:\\RTN\\Microsoft Visual Studio\\2022\\Professional\\VC\\Tools\\MSVC\\14.30.30705\\bin\\Hostx64\\x64\\cl.exe",
+            "intelliSenseMode": "windows-msvc-x64",
+            "cStandard": "c17",
+            "cppStandard": "c++17"
+        }
+        // {
+        //     "name": "mingw",
+        //     "compilerPath": "C:\\RTN\\x86_64-6.3.0-release-win32-sjlj-rt_v5-rev2\\mingw64\\bin\\g++.exe",
+        //     // "intelliSenseMode": "windows-",
+        //     "cStandard": "c11",
+        //     "cppStandard": "c++11"
+        // }
+    ]
+}
