@@ -41,9 +41,9 @@ add_library(dsp STATIC
     src/dsp/fm_demod.cpp
 )
 
-target_include_directories(dsp PUBLIC
-    "${CMAKE_CURRENT_SOURCE_DIR}/include"
-)
+# target_include_directories(dsp PUBLIC
+#     "${CMAKE_CURRENT_SOURCE_DIR}/include"
+# )
 
 target_link_libraries(dsp PRIVATE project_warnings)
 

@@ -33,7 +33,19 @@
             ],
             // "preLaunchTask": "build",
             "preLaunchTask": "MSVC Build C++"
+        },
+        {
+            "name": "Debug Receiver (MSVC)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/msvc/bin/Debug/receiver.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+            "console": "integratedTerminal",
+            "preLaunchTask": "CMake Build Debug"
         }
+
 
     ]
 }
