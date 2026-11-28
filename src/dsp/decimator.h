@@ -1,0 +1,8 @@
+
+namespace decimate {
+
+
+void pdecm();
+
+
+}

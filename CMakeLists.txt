@@ -35,6 +35,7 @@ endif()
 
 # DSP library
 add_library(dsp STATIC
+    src/dsp/freq_shift.cpp
     src/dsp/iq_converter.cpp
     src/dsp/fir.cpp
     src/dsp/decimator.cpp
@@ -44,8 +45,8 @@ add_library(dsp STATIC
 # target_include_directories(dsp PUBLIC
 #     "${CMAKE_CURRENT_SOURCE_DIR}/include"
 # )
-
 target_link_libraries(dsp PRIVATE project_warnings)
+
 
 # RTL-SDR hardware library (optional)
 if(ENABLE_RTLSDR)
@@ -74,16 +75,19 @@ if(ENABLE_RTLSDR)
     target_link_libraries(sdr PRIVATE project_warnings)
 endif()
 
+
 # Receiver application
 add_executable(receiver
     src/main.cpp
     # src/application/receiver_pipeline.cpp
 )
 
-target_include_directories(receiver PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/src"
-)
-
+# NOTE: Not sure I need this. The search path are known 
+# by the include linked libraries.
+# target_include_directories(receiver PRIVATE
+#     "${CMAKE_CURRENT_SOURCE_DIR}/src"
+# )
+# Tell linker what libraries this app depends on.
 target_link_libraries(receiver PRIVATE
     dsp
     project_warnings
