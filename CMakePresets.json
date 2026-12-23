@@ -16,23 +16,39 @@
                 "ENABLE_RTLSDR": "OFF",
                 "BUILD_TESTING": "ON"
             }
+        },
+        {
+            "name": "g++",
+            "displayName": "g++ x64",
+            "generator": "bbbbbbbbbbbbbb Visual Studio 17 2022",
+            "architecture": "x64",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "ENABLE_RTLSDR": "OFF",
+                "BUILD_TESTING": "ON"
+            }
         }
     ],
     "buildPresets": [
         {
-            "name": "debug",
+            "name": "win-debug",
             "configurePreset": "msvc",
             "configuration": "Debug"
         },
         {
-            "name": "release",
+            "name": "win-release",
             "configurePreset": "msvc",
             "configuration": "Release"
+        },
+        {
+            "name": "linux-debug",
+            "configurePreset": "g++",
+            "configuration": "Debug"
         }
     ],
     "testPresets": [
         {
-            "name": "debug",
+            "name": "win-debug",
             "configurePreset": "msvc",
             "configuration": "Debug",
             "output": {

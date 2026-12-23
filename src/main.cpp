@@ -9,15 +9,29 @@
 #include "dsp/decimator.h"
 #include "dsp/freq_shift.h"
 
+
 namespace fs = std::filesystem;
 
-int main() {
+int main(int argc, char* argv[]) {
 
-    fs::path dir = fs::path("C:\\");
-    auto fpath = dir / "Users" / "e40051623" / "OneDrive - RTX" / "projects" / "com_stack" / "gen_sig" / "out" / "test_iq.cf32"; 
+    // INPUT file handling.
+    std::string inFpath = "";
 
+    for (int p=1; p < argc; ++p) {
+        std::string arg = argv[p];
+
+        if (arg == "-f" || arg == "--file") {
+            inFpath = argv[++p];
+        }
+    }
+
+    if (inFpath.empty()) {
+        std::cout << "Did not get input file. Exiting" << std::endl;
+        return 1;
+    }
+
+    fs::path fpath{inFpath};
     std::ifstream stream {fpath, std::ios::binary};
-
     if (!stream) {
         std::cout << "bad stream!!" << std::endl;
         std::cout << fpath << std::endl;
@@ -26,9 +40,9 @@ int main() {
         std::cout << fpath << std::endl;
     }
 
-    constexpr std::size_t kBlockSize = 4096U;
 
     // Allocate some data
+    constexpr std::size_t kBlockSize = 4096U;
     std::array<float, 2U * kBlockSize> raw{};
     std::array<std::complex<float>, kBlockSize> iq{};
     std::array<std::complex<float>, kBlockSize> out{};

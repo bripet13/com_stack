@@ -53,7 +53,8 @@ if __name__ == '__main__':
         awgn=True,
     )
 
-    outdir = Path('out')
+    outdir = Path('gen_sig', 'out')
+    outdir.mkdir(parents=True, exist_ok=True)
     output = outdir / 'test_iq.cf32'
     iq.astype('<c8').tofile(output)
 
