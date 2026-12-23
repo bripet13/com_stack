@@ -7,6 +7,7 @@
 
 // Local ----------------------
 #include "dsp/decimator.h"
+#include "dsp/freq_shift.h"
 
 namespace fs = std::filesystem;
 
@@ -30,6 +31,7 @@ int main() {
     // Allocate some data
     std::array<float, 2U * kBlockSize> raw{};
     std::array<std::complex<float>, kBlockSize> iq{};
+    std::array<std::complex<float>, kBlockSize> out{};
 
     stream.read(reinterpret_cast<char*>(raw.data()), static_cast<std::streamsize>(sizeof(raw)));
 
@@ -50,8 +52,32 @@ int main() {
     // Assumes native little-endian IEEE-754 float32.
 
     
-    // 
+    // Freq shift down to baseband.
+    dsp::FrequencyShift shifter{1e6, 100e3};
 
+    shifter.process(
+        iq.data(),
+        out.data(),
+        iq.size()
+    );
+
+
+    // Write count valid complex samples.
+    // Assumes little-endian IEEE-754 float32 and
+    // interleaved I/Q layout.
+
+    std::ofstream output_file{
+        "output_iq.cf32",
+        std::ios::binary
+    };
+
+    output_file.write(
+        reinterpret_cast<const char*>(out.data()),
+        static_cast<std::streamsize>(
+            count * sizeof(std::complex<float>))
+    );
+
+    std::cout << "Outed data at output_iq.cf32" << std::endl;
 
 
 
