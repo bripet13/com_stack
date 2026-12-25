@@ -59,13 +59,14 @@
             "problemMatcher": ["$msCompile"]
         },
         {
-            "label": "CMake Build Debug",
+            "label": "Linux CMake Build Debug",
             "type": "shell",
             "command": "cmake",
             "args": [
                 "--build",
                 "--preset",
-                "debug"
+                // "debug"
+                "linux-debug"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -74,7 +75,7 @@
                 "kind": "build",
                 "isDefault": true
             },
-            "problemMatcher": ["$msCompile"]
+            // "problemMatcher": ["$msCompile"]
         }
 
     ]

@@ -26,14 +26,14 @@ int main(int argc, char* argv[]) {
     }
 
     if (inFpath.empty()) {
-        std::cout << "Did not get input file. Exiting" << std::endl;
+        std::cout << "Did not get input file. Exiting ..." << std::endl;
         return 1;
     }
 
     fs::path fpath{inFpath};
     std::ifstream stream {fpath, std::ios::binary};
     if (!stream) {
-        std::cout << "bad stream!!" << std::endl;
+        std::cout << "bad stream!! Exiting ..." << std::endl;
         std::cout << fpath << std::endl;
         return 1;
     } else {

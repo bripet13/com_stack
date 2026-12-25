@@ -44,6 +44,17 @@
             "stopAtEntry": false,
             "console": "integratedTerminal",
             "preLaunchTask": "CMake Build Debug"
+        },
+        {
+            "name": "Debug Receiver (LINUX)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/bin/receiver",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+            // "console": "integratedTerminal",
+            "preLaunchTask": "Linux CMake Build Debug"
         }
 
 
